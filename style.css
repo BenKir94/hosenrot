@@ -1,123 +1,182 @@
-:root{
-  --bg: #f3f4f6;
-  --card: #ffffff;
-  --text: #111827;
-  --muted: #6b7280;
-  --red: #c62828;
-  --border: rgba(0,0,0,.08);
+/* =========================================================
+   Hosenrot – Stylesheet (Redesign Dezember 2026)
+   Farben: Blau / Weiß / Schwarz + Rothosen-Rot
+   Schriften liegen lokal unter assets/fonts (keine Google-Server)
+   ========================================================= */
+
+@font-face { font-family: "Big Shoulders Display"; src: url("assets/fonts/big-shoulders.woff") format("woff"); font-weight: 700 900; font-display: swap; }
+@font-face { font-family: "Source Serif 4"; src: url("assets/fonts/source-serif.woff") format("woff"); font-weight: 400 600; font-display: swap; }
+@font-face { font-family: "Source Serif 4"; src: url("assets/fonts/source-serif-italic.woff") format("woff"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("assets/fonts/inter.woff") format("woff"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Roboto Slab"; src: url("assets/fonts/roboto-slab.woff") format("woff"); font-weight: 800; font-display: swap; }
+
+:root {
+  --navy: #0c1f3f;
+  --blue: #0a4fa3;
+  --blue-soft: #eaf0f8;
+  --red: #d0172b;
+  --black: #111111;
+  --paper: #f7f6f2;
+  --white: #ffffff;
+  --muted: #4d5a70;
+  --line: #e3e1db;
+  --grey: #c9ced6;
+  --display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --serif: "Source Serif 4", Georgia, serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
-*{ box-sizing:border-box; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--navy); font-family: var(--sans); line-height: 1.5; }
+a { color: var(--navy); text-decoration: none; }
+a:hover { color: var(--red); }
+img, svg { display: block; }
 
-body{
-  margin:0;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: var(--bg);
-  color: var(--text);
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+
+/* Blau-Weiß-Schwarz-Streifen */
+.stripe { display: flex; height: 6px; }
+.stripe span { flex: 1; }
+.stripe span:nth-child(1) { background: var(--blue); }
+.stripe span:nth-child(2) { background: var(--white); }
+.stripe span:nth-child(3) { background: var(--black); }
+
+/* Kopfzeile */
+.site-header { background: var(--white); border-bottom: 1px solid var(--line); }
+.site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-top: 12px; padding-bottom: 12px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand svg { width: 58px; height: 58px; flex: 0 0 auto; }
+.brand-word { font-family: var(--display); font-weight: 900; font-size: 40px; letter-spacing: 1px; line-height: 1; color: var(--navy); }
+.brand-word b, .red { color: var(--red); }
+.nav { display: flex; flex-wrap: wrap; gap: 4px 26px; font-weight: 600; font-size: 15px; }
+.nav a { padding: 12px 0; }
+.nav a[aria-current="page"] { box-shadow: inset 0 -3px 0 var(--red); }
+
+/* Allgemeine Bausteine */
+.kicker { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--red); }
+.meta { font-size: 13px; color: var(--muted); }
+.btn { display: inline-block; background: var(--navy); color: var(--white); font-weight: 700; padding: 14px 22px; }
+.btn:hover { background: var(--red); color: var(--white); }
+.section-title { margin: 0; font-family: var(--display); font-weight: 900; font-size: 30px; text-transform: uppercase; border-bottom: 3px solid var(--navy); padding-bottom: 8px; }
+
+/* Startseite: Aufmacher */
+.home { padding-top: 44px; padding-bottom: 56px; display: flex; flex-direction: column; gap: 52px; }
+.hero { display: flex; flex-wrap: wrap; gap: 44px; align-items: flex-start; }
+.hero-main { flex: 3 1 560px; min-width: 0; }
+.hero-title { margin: 14px 0 18px; font-family: var(--display); font-weight: 900; font-size: clamp(56px, 9vw, 112px); line-height: .86; text-transform: uppercase; letter-spacing: -.5px; }
+.hero-title a { color: inherit; }
+.lede { margin: 0; max-width: 580px; font-family: var(--serif); font-size: 21px; line-height: 1.55; color: #2c3a52; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin-top: 26px; }
+
+/* Ergebnis im Anzeigetafel-Look */
+.scoreboard { display: inline-flex; align-items: stretch; font-family: var(--display); font-weight: 800; color: var(--white); }
+.scoreboard span { display: flex; align-items: center; padding: 0 12px; background: var(--black); font-size: 15px; letter-spacing: 1px; }
+.scoreboard .score { font-size: 34px; padding: 2px 14px; border-left: 1px solid #333; border-right: 1px solid #333; }
+.scoreboard .hsv { background: var(--blue); }
+
+/* Eintrittskarte: nächstes Spiel */
+.ticket { flex: 1 1 340px; min-width: 0; display: flex; background: var(--blue); color: var(--white); overflow: hidden; }
+.ticket-main { flex: 1 1 auto; min-width: 0; padding: 24px 22px; display: flex; flex-direction: column; gap: 8px; }
+.ticket-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: #cfe0f6; }
+.ticket-teams { font-family: var(--display); font-weight: 900; font-size: 40px; line-height: .95; text-transform: uppercase; }
+.ticket-info { font-size: 14px; color: #cfe0f6; }
+.ticket-stub { flex: 0 0 104px; border-left: 2px dashed #7fa6d8; padding: 24px 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.ticket-stub small { font-size: 12px; color: #cfe0f6; }
+.ticket-stub strong { font-family: var(--display); font-weight: 900; font-size: 64px; line-height: .9; }
+
+/* Beitragsliste (Spieltag-Tabelle) */
+.columns { display: flex; flex-wrap: wrap; gap: 44px; }
+.col-main { flex: 3 1 560px; min-width: 0; }
+.col-side { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+.post-list { display: flex; flex-direction: column; }
+.post-row { display: flex; align-items: center; gap: 18px; background: var(--white); padding: 16px; }
+.post-row:nth-child(even) { background: var(--blue-soft); }
+.post-date { flex: 0 0 64px; font-family: var(--display); font-weight: 900; font-size: 26px; color: var(--muted); }
+.post-text { flex: 1 1 auto; min-width: 0; }
+.post-title { display: block; font-family: var(--serif); font-size: 22px; font-weight: 600; line-height: 1.2; }
+.post-sub { font-size: 13px; color: var(--muted); }
+.post-sub .tag-taktik { font-weight: 700; color: var(--red); }
+.post-sub .tag-meinung { font-weight: 700; color: var(--blue); }
+.res { flex: 0 0 auto; min-width: 56px; text-align: center; font-family: var(--display); font-weight: 900; font-size: 26px; padding: 4px 12px; }
+.res-s { background: var(--blue); color: var(--white); }
+.res-u { background: var(--grey); color: var(--navy); }
+.res-n { background: var(--red); color: var(--white); }
+.more { display: inline-block; margin-top: 16px; font-weight: 700; color: var(--red); padding: 10px 0; }
+
+/* Seitenspalte */
+.card { background: var(--white); border: 1px solid var(--line); padding: 22px; }
+.card h2 { margin: 0 0 14px; font-family: var(--display); font-weight: 900; font-size: 26px; text-transform: uppercase; }
+.card p { margin: 0; font-size: 15px; line-height: 1.55; color: #2c3a52; }
+.stats { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+.stat strong { display: block; font-family: var(--display); font-weight: 900; font-size: 46px; line-height: 1; }
+.stat span { font-size: 13px; color: var(--muted); }
+.form { display: flex; gap: 6px; margin-top: 8px; }
+.form span { flex: 1; height: 34px; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+.form .s { background: var(--blue); color: var(--white); }
+.form .u { background: var(--grey); color: var(--navy); }
+.form .n { background: var(--red); color: var(--white); }
+.quote { border-left: 4px solid var(--red); padding: 4px 0 4px 18px; }
+.quote p { margin: 6px 0 0; font-family: var(--serif); font-size: 22px; line-height: 1.35; font-style: italic; }
+
+/* Artikelseite */
+.article-head { background: var(--blue); color: var(--white); }
+.article-head .inner { max-width: 760px; margin: 0 auto; padding: 40px 32px 36px; display: flex; flex-direction: column; gap: 16px; }
+.article-head .kicker-line { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 13px; color: #d6e4f6; }
+.article-head .pill { background: var(--red); color: var(--white); font-weight: 700; border-radius: 999px; padding: 4px 12px; }
+.article-head h1 { margin: 0; font-family: var(--display); font-weight: 900; font-size: clamp(40px, 7vw, 64px); line-height: .95; text-transform: uppercase; }
+.article-head .lede { color: #d6e4f6; font-size: 19px; max-width: none; }
+.article-body { max-width: 760px; margin: 0 auto; padding: 36px 32px 56px; font-family: var(--serif); font-size: 19px; line-height: 1.7; color: #1f2a3a; }
+.article-body h2 { font-family: var(--display); font-weight: 900; font-size: 32px; line-height: 1.05; text-transform: uppercase; margin: 36px 0 10px; color: var(--navy); }
+.article-body p { margin: 0 0 16px; }
+.article-body ul { padding-left: 22px; margin: 0 0 16px; }
+.article-body li { margin-bottom: 6px; }
+.article-body strong { color: var(--navy); }
+.article-body .back { display: inline-block; font-family: var(--sans); font-size: 15px; font-weight: 700; color: var(--red); margin-bottom: 20px; }
+.article-body .post-meta { font-family: var(--sans); font-size: 14px; color: var(--muted); }
+.fazit-box { background: var(--white); border: 1px solid var(--line); padding: 20px 24px; font-size: 18px; margin: 0 0 24px; }
+.taktik-tabelle { width: 100%; border-collapse: collapse; margin: 12px 0 24px; font-family: var(--sans); font-size: 16px; }
+.taktik-tabelle th, .taktik-tabelle td { padding: 10px 12px; text-align: left; }
+.taktik-tabelle tr:nth-child(odd) td { background: var(--white); }
+.taktik-tabelle tr:nth-child(even) td { background: var(--blue-soft); }
+.taktik-tabelle th { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
+.signature { font-family: var(--sans); }
+.sep { border: 0; border-top: 3px solid var(--navy); margin: 36px 0 16px; }
+
+/* Rechtliche Seiten */
+.legal { max-width: 760px; margin: 0 auto; padding: 40px 32px 56px; }
+.legal h1 { font-family: var(--display); font-weight: 900; font-size: 52px; text-transform: uppercase; margin: 0 0 20px; }
+.legal h2 { font-family: var(--display); font-weight: 900; font-size: 26px; text-transform: uppercase; margin: 28px 0 8px; }
+
+/* Fußzeile */
+.site-footer { background: var(--black); color: #b8bcc4; }
+.site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 40px; padding-top: 26px; padding-bottom: 26px; font-size: 13px; line-height: 1.5; }
+.site-footer nav { display: flex; gap: 20px; font-size: 14px; }
+.site-footer a { color: var(--white); padding: 6px 0; }
+
+/* Handy */
+@media (max-width: 760px) {
+  .wrap { padding: 0 16px; }
+  .brand svg { width: 44px; height: 44px; }
+  .brand-word { font-size: 30px; }
+  .nav { gap: 4px 18px; font-size: 14px; }
+  .home { padding-top: 20px; gap: 32px; }
+  .hero { gap: 24px; }
+  .ticket { order: -1; }
+  .ticket-teams { font-size: 32px; }
+  .ticket-stub { flex-basis: 86px; }
+  .ticket-stub strong { font-size: 48px; }
+  .lede { font-size: 17px; }
+  .post-row { gap: 12px; padding: 12px; }
+  .post-date { flex-basis: 46px; font-size: 19px; }
+  .post-title { font-size: 17px; }
+  .res { min-width: 44px; font-size: 21px; padding: 3px 9px; }
+  .article-head .inner, .article-body, .legal { padding-left: 16px; padding-right: 16px; }
+  .article-body { font-size: 18px; }
 }
 
-.page{
-  min-height: 100vh;
-  display:flex;
-  justify-content:center;
-  padding: 20px;
-}
-
-.box{
-  width: 100%;
-  max-width: 720px;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 22px 18px;
-  box-shadow: 0 14px 40px rgba(0,0,0,.10);
-  text-align:center;
-}
-
-.logo{
-  display:block;
-  margin: 0 auto 14px;
-  width: min(72vw, 360px);
-  height:auto;
-}
-
-h1{
-  margin: 8px 0 8px;
-  color: var(--red);
-  letter-spacing: 2px;
-  font-size: 2.1rem;
-}
-
-p{ margin: 8px 0; }
-
-.sep{
-  border:0;
-  border-top:1px solid rgba(0,0,0,.08);
-  margin: 18px 0;
-}
-
-.posts{
-  display:flex;
-  flex-direction:column;
-  gap: 14px;
-  margin-top: 10px;
-}
-
-.post{
-  display:block;
-  text-decoration:none;
-  color: inherit;
-  border: 1px solid rgba(0,0,0,.08);
-  border-radius: 16px;
-  padding: 16px 14px;
-  background: #fff;
-}
-
-.post-title{
-  font-weight: 800;
-  font-size: 1.2rem;
-  margin-bottom: 6px;
-}
-
-.post-meta{
-  font-size: .9rem;
-  color: var(--muted);
-  margin-bottom: 6px;
-}
-
-.post-teaser{
-  color: rgba(17,24,39,.85);
-}
-
-#spruch{
-  margin-top: 14px;
-  color: var(--muted);
-  font-style: italic;
-  line-height: 1.35;
-}
-
-#countdown{
-  margin-top: 10px;
-  color: var(--muted);
-}
-
-.back{
-  display:inline-block;
-  margin: 4px 0 14px;
-  text-decoration:none;
-  color: var(--red);
-  font-weight: 700;
-}
-.back:visited{ color: var(--red); }
-
-.article{
-  text-align:left;
-  max-width: 60ch;
-  margin: 0 auto;
-}
-
-.article h1{
-  text-align:left;
-  letter-spacing: 0;
-  font-size: 2rem;
-}
+/* Kennzahlen im Artikelkopf */
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 6px; }
+.kpis div { background: #083f84; padding: 12px 14px; }
+.kpis strong { display: block; font-family: var(--display); font-weight: 900; font-size: 28px; line-height: 1.1; }
+.kpis span { font-size: 12px; color: #d6e4f6; }

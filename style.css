@@ -180,3 +180,8 @@ img, svg { display: block; }
 .kpis div { background: #083f84; padding: 12px 14px; }
 .kpis strong { display: block; font-family: var(--display); font-weight: 900; font-size: 28px; line-height: 1.1; }
 .kpis span { font-size: 12px; color: #d6e4f6; }
+
+/* Beitragsliste: nach 5 Einträgen einklappen */
+.post-list.collapsed .post-row:nth-of-type(n+6) { display: none; }
+.more-toggle { margin-top: 14px; font: inherit; font-weight: 700; color: var(--white); background: var(--navy); border: 0; padding: 14px 22px; cursor: pointer; min-height: 44px; }
+.more-toggle:hover { background: var(--red); }

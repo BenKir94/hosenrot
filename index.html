@@ -55,7 +55,7 @@
   <section class="columns">
     <div class="col-main" id="beitraege">
       <h2 class="section-title">Aus dem Blog</h2>
-      <div class="post-list">
+      <div class="post-list" id="post-list">
       <!-- NEUSTER POST OBEN -->
       <a class="post-row" href="posts/2026-12-19-elversberg-hsv-1-1-taktikanalyse.html">
         <span class="post-date">19.12.</span>
@@ -103,6 +103,7 @@
         
       </a>
       </div>
+      <button class="more-toggle" id="more-toggle" type="button" aria-controls="post-list" aria-expanded="false" hidden>Alle Beiträge anzeigen</button>
     </div>
 
     <aside class="col-side">
@@ -160,6 +161,21 @@
   }
   updateCountdown();
   setInterval(updateCountdown, 60000);
+
+  // Beitragsliste: nur die neuesten 5 zeigen, Rest aufklappbar
+  const list = document.getElementById("post-list");
+  const toggle = document.getElementById("more-toggle");
+  const total = list.querySelectorAll(".post-row").length;
+  if (total > 5) {
+    list.classList.add("collapsed");
+    toggle.hidden = false;
+    toggle.textContent = "Alle " + total + " Beiträge anzeigen";
+    toggle.addEventListener("click", () => {
+      const open = list.classList.toggle("collapsed") === false;
+      toggle.setAttribute("aria-expanded", open);
+      toggle.textContent = open ? "Weniger anzeigen" : "Alle " + total + " Beiträge anzeigen";
+    });
+  }
 </script>
 </body>
 </html>

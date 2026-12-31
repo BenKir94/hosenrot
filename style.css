@@ -98,6 +98,7 @@ img, svg { display: block; }
 .post-sub { font-size: 13px; color: var(--muted); }
 .post-sub .tag-taktik { font-weight: 700; color: var(--red); }
 .post-sub .tag-meinung { font-weight: 700; color: var(--blue); }
+.post-sub .tag-analyse { font-weight: 700; color: var(--navy); }
 .res { flex: 0 0 auto; min-width: 56px; text-align: center; font-family: var(--display); font-weight: 900; font-size: 26px; padding: 4px 12px; }
 .res-s { background: var(--blue); color: var(--white); }
 .res-u { background: var(--grey); color: var(--navy); }
